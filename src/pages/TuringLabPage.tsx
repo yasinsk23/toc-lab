@@ -320,9 +320,9 @@ export function TuringLabPage() {
                   ) : null}
 
                   {!result.accepted && verdict === 'REJECTED' && result.trace.length > 0 ? (
-                    <div className="small muted" style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 6 }}><XCircle size={13} color="#E6867C" /> The machine halted in a rejecting configuration.</div>
+                    <div className="small muted" style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 6 }}><XCircle size={13} color="#EE9088" /> The machine halted in a rejecting configuration.</div>
                   ) : null}
-                  {result.accepted ? <div className="small muted" style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 6 }}><CheckCircle2 size={13} color="#8FD0A8" /> The machine halted in an accepting configuration.</div> : null}
+                  {result.accepted ? <div className="small muted" style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 6 }}><CheckCircle2 size={13} color="#9CD6AE" /> The machine halted in an accepting configuration.</div> : null}
                 </div>
               </div>
             ) : (

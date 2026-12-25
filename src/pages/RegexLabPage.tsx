@@ -132,7 +132,7 @@ export function RegexLabPage() {
                 <button className="btn btn-sm btn-primary" onClick={() => void useMachine()}>Open in Designer</button>
               </div>
               <div className="panel-body">
-                <div style={{ height: 360, borderRadius: 9, overflow: 'hidden', border: '1px solid var(--line)', background: '#0B2124' }}>
+                <div style={{ height: 360, borderRadius: 9, overflow: 'hidden', border: '1px solid var(--line)', background: '#230A15' }}>
                   <AutomatonCanvas machine={built.machine} machineType="enfa" fitKey={`regex-${built.source}-${built.machine.states.length}`} showMiniMap={false} exportName="regex-nfa" />
                 </div>
               </div>
@@ -150,7 +150,7 @@ export function RegexLabPage() {
                     {sim ? (
                       <div style={{ marginTop: 12 }}>
                         <div className={`verdict-box ${sim.verdict === 'ACCEPTED' ? 'ACCEPTED' : sim.verdict === 'REJECTED' ? 'REJECTED' : 'INCOMPLETE'}`}>
-                          {sim.verdict === 'ACCEPTED' ? <CheckCircle2 size={20} color="#8FD0A8" /> : sim.verdict === 'REJECTED' ? <XCircle size={20} color="#E6867C" /> : <AlertTriangle size={20} color="var(--amber)" />}
+                          {sim.verdict === 'ACCEPTED' ? <CheckCircle2 size={20} color="#9CD6AE" /> : sim.verdict === 'REJECTED' ? <XCircle size={20} color="#EE9088" /> : <AlertTriangle size={20} color="var(--amber)" />}
                           <div>
                             <div className="verdict-text">{sim.verdict}</div>
                             <div className="small muted">{sim.reason}</div>
@@ -180,7 +180,7 @@ export function RegexLabPage() {
                   <div className="panel-body">
                     <div className="chip-wrap">
                       {acceptedWords.filter((x) => x.accepted).map((x) => (
-                        <span key={x.w} className="sym-chip" style={{ borderColor: 'rgba(127, 199, 154, 0.4)', color: '#ABDDBE' }}>{x.w || 'ε'}</span>
+                        <span key={x.w} className="sym-chip" style={{ borderColor: 'rgba(156, 214, 174, 0.4)', color: '#B7E4C4' }}>{x.w || 'ε'}</span>
                       ))}
                       {acceptedWords.every((x) => !x.accepted) ? <span className="small muted">No word of length 0 to 3 is accepted.</span> : null}
                     </div>
@@ -199,7 +199,7 @@ export function RegexLabPage() {
                       <div key={i} className="trace-line">
                         <span className="trace-step-no">{i + 1}</span>
                         <div>
-                          <div className="mono" style={{ fontSize: 12, color: '#F4F1EA' }}>{s.title}</div>
+                          <div className="mono" style={{ fontSize: 12, color: '#F6ECE0' }}>{s.title}</div>
                           <div className="small muted">{s.detail}</div>
                         </div>
                       </div>

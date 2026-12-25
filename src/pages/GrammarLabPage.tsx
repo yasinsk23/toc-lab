@@ -257,7 +257,7 @@ export function GrammarLabPage() {
               ) : (
                 <div className="callout green" style={{ marginBottom: 10 }}><CheckCircle2 size={14} style={{ verticalAlign: -2, marginRight: 6 }} />The grammar is well-formed and ready for derivations.</div>
               )}
-              <pre className="mono small" style={{ margin: 0, padding: 10, borderRadius: 8, background: '#0C2427', border: '1px solid var(--line)', whiteSpace: 'pre-wrap', maxHeight: 170, overflowY: 'auto' }}>{formatCFG(cfg)}</pre>
+              <pre className="mono small" style={{ margin: 0, padding: 10, borderRadius: 8, background: '#250B17', border: '1px solid var(--line)', whiteSpace: 'pre-wrap', maxHeight: 170, overflowY: 'auto' }}>{formatCFG(cfg)}</pre>
               {analysis ? (
                 <div style={{ marginTop: 10 }}>
                   <div className="kv"><span className="k">Nullable variables</span><span className="v">{analysis.nullable.join(', ') || 'none'}</span></div>
@@ -308,7 +308,7 @@ export function GrammarLabPage() {
                       <div key={i} className="trace-line">
                         <span className="trace-step-no">{i === 0 ? 'S' : i}</span>
                         <div>
-                          <span className="mono" style={{ color: '#F4F1EA' }}>{formatForm(step.form)}</span>
+                          <span className="mono" style={{ color: '#F6ECE0' }}>{formatForm(step.form)}</span>
                           {step.production && step.replacedIndex !== undefined ? (
                             <span className="small muted"> &nbsp;— apply <span className="mono cyan">{formatProduction(step.production)}</span> at position {step.replacedIndex + 1}</span>
                           ) : null}
@@ -330,7 +330,7 @@ export function GrammarLabPage() {
         {ambiguity ? (
           <div className="panel" style={{ marginBottom: 16 }}>
             <div className="panel-head">
-              <h3 className="panel-title"><ShieldAlert size={14} color="#E0C6C2" /> Ambiguity check for “{target || 'ε'}”</h3>
+              <h3 className="panel-title"><ShieldAlert size={14} color="#EBD0D1" /> Ambiguity check for “{target || 'ε'}”</h3>
               <span className={`badge ${ambiguity.ambiguous ? 'amber' : 'blue'}`}>{ambiguity.ambiguous ? 'AMBIGUOUS WITNESS' : ambiguity.bounded ? 'BOUNDED SEARCH' : 'NO WITNESS'}</span>
             </div>
             <div className="panel-body">
@@ -340,7 +340,7 @@ export function GrammarLabPage() {
                   {ambiguityTrees.map(({ d, tree: t }, i) => (
                     <div key={i}>
                       <div className="strong small" style={{ marginBottom: 6 }}>Derivation {i + 1} · {d.mode}</div>
-                      <div className="mono small" style={{ marginBottom: 8, color: '#9FB1AB', lineHeight: 1.7 }}>
+                      <div className="mono small" style={{ marginBottom: 8, color: '#B8A3A0', lineHeight: 1.7 }}>
                         {d.steps.map((s) => formatForm(s.form)).join('  ⇒  ')}
                       </div>
                       {t ? <ParseTree tree={t} /> : null}
@@ -364,15 +364,15 @@ export function GrammarLabPage() {
                   <div className="upper muted" style={{ marginBottom: 6 }}>Steps</div>
                   {transform.result.steps.map((step, i) => (
                     <div key={i} className="issue-row info" style={{ marginBottom: 8, flexDirection: 'column', gap: 4 }}>
-                      <div className="strong" style={{ color: '#F4F1EA' }}>{step.title}</div>
+                      <div className="strong" style={{ color: '#F6ECE0' }}>{step.title}</div>
                       <div className="muted">{step.detail}</div>
-                      <pre className="mono tiny" style={{ margin: 0, whiteSpace: 'pre-wrap', color: '#9FB1AB' }}>{step.grammar.productions.map(formatProduction).join('\n')}</pre>
+                      <pre className="mono tiny" style={{ margin: 0, whiteSpace: 'pre-wrap', color: '#B8A3A0' }}>{step.grammar.productions.map(formatProduction).join('\n')}</pre>
                     </div>
                   ))}
                 </div>
                 <div>
                   <div className="upper muted" style={{ marginBottom: 6 }}>Resulting grammar</div>
-                  <pre className="mono small" style={{ margin: 0, padding: 12, borderRadius: 8, background: '#0C2427', border: '1px solid var(--line)', whiteSpace: 'pre-wrap' }}>{formatCFG(transform.result.grammar)}</pre>
+                  <pre className="mono small" style={{ margin: 0, padding: 12, borderRadius: 8, background: '#250B17', border: '1px solid var(--line)', whiteSpace: 'pre-wrap' }}>{formatCFG(transform.result.grammar)}</pre>
                   <div className="upper muted" style={{ margin: '12px 0 6px' }}>Why it preserves the language</div>
                   <ul className="explanation-list">
                     {transform.result.explanation.map((line, i) => <li key={i}><span className="num">{i + 1}</span><span>{line}</span></li>)}
