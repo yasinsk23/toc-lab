@@ -299,7 +299,7 @@ export function PDALabPage() {
                         </div>
                         <div>
                           <div className="upper muted" style={{ marginBottom: 6 }}>Configuration</div>
-                          <div className="kyr mono" style={{ fontFamily: 'var(--mono)', fontSize: 13, padding: 10, borderRadius: 8, border: '1px solid var(--line)', background: '#FFFFFF' }}>
+                          <div className="kyr mono" style={{ fontFamily: 'var(--mono)', fontSize: 13, padding: 10, borderRadius: 8, border: '1px solid var(--line)', background: '#161B2A' }}>
                             {formatPDAConfig(pda, currentConfig, Array.from(input))}
                           </div>
                           <div className="kv" style={{ marginTop: 8 }}><span className="k">State</span><span className="v">{pdaStateName(pda, currentConfig.stateId)}</span></div>
@@ -334,7 +334,7 @@ export function PDALabPage() {
                     </>
                   ) : (
                     <div className={`verdict-box ${vClass}`}>
-                      {verdict === 'ACCEPTED' ? <CheckCircle2 size={20} color="#2F7A58" /> : <XCircle size={20} color="#FF6B5E" />}
+                      {verdict === 'ACCEPTED' ? <CheckCircle2 size={20} color="#7FD6A2" /> : <XCircle size={20} color="#D9B877" />}
                       <div><div className="verdict-text">{verdict}</div><div className="small muted">{result.trace.length === 0 ? 'No accepting computation was found, so there is no accepting trace to display.' : 'The trace has a single configuration.'}</div></div>
                     </div>
                   )}
