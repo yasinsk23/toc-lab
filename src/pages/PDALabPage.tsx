@@ -299,7 +299,7 @@ export function PDALabPage() {
                         </div>
                         <div>
                           <div className="upper muted" style={{ marginBottom: 6 }}>Configuration</div>
-                          <div className="kyr mono" style={{ fontFamily: 'var(--mono)', fontSize: 13, padding: 10, borderRadius: 8, border: '1px solid var(--line)', background: '#131418' }}>
+                          <div className="kyr mono" style={{ fontFamily: 'var(--mono)', fontSize: 13, padding: 10, borderRadius: 8, border: '1px solid var(--line)', background: '#0A1B22' }}>
                             {formatPDAConfig(pda, currentConfig, Array.from(input))}
                           </div>
                           <div className="kv" style={{ marginTop: 8 }}><span className="k">State</span><span className="v">{pdaStateName(pda, currentConfig.stateId)}</span></div>

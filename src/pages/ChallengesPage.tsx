@@ -335,8 +335,8 @@ export function ChallengesPage() {
           <div className="panel-body">
             <div className="two-col">
               <div>
-                <div className="mono" style={{ fontSize: 14, marginBottom: 8, color: '#F6F0FF' }}>{challenge.language}</div>
-                <p className="small" style={{ color: '#C7C5D6', lineHeight: 1.65, marginTop: 0 }}>{challenge.task}</p>
+                <div className="mono" style={{ fontSize: 14, marginBottom: 8, color: '#FFFBEF' }}>{challenge.language}</div>
+                <p className="small" style={{ color: '#C7D9DF', lineHeight: 1.65, marginTop: 0 }}>{challenge.task}</p>
                 <div className="upper muted" style={{ margin: '12px 0 6px' }}>Hidden test words</div>
                 <div className="table-wrap">
                   <table className="data">

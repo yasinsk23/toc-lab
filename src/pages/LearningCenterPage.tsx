@@ -141,8 +141,8 @@ export function LearningCenterPage() {
 
             {topic.demo ? (
               <section>
-                <h3><GraduationCap size={14} color="#DED4FA" /> Live demo</h3>
-                <div className="panel" style={{ padding: 12, background: 'rgba(19, 20, 25, 0.5)' }}>
+                <h3><GraduationCap size={14} color="#9AD6E2" /> Live demo</h3>
+                <div className="panel" style={{ padding: 12, background: 'rgba(10, 27, 34, 0.5)' }}>
                   <TopicDemoView demo={topic.demo} />
                 </div>
               </section>
@@ -150,8 +150,8 @@ export function LearningCenterPage() {
 
             {unit.explorer && (topic.id === 'u7-halting' || topic.id === 'u7-pcp' || topic.id === 'u7-reductions') ? (
               <section>
-                <h3><Compass size={14} color="#DED4FA" /> Computability Explorer</h3>
-                <div className="panel" style={{ padding: 12, background: 'rgba(19, 20, 25, 0.5)' }}>
+                <h3><Compass size={14} color="#9AD6E2" /> Computability Explorer</h3>
+                <div className="panel" style={{ padding: 12, background: 'rgba(10, 27, 34, 0.5)' }}>
                   {topic.id === 'u7-halting' ? (
                     <TopicDemoView demo={{ kind: 'halting' }} />
                   ) : topic.id === 'u7-pcp' ? (
@@ -171,7 +171,7 @@ export function LearningCenterPage() {
               {topic.examples.map((ex, i) => (
                 <div key={i} className="exercise" style={{ marginBottom: 8 }}>
                   <div className="strong small" style={{ marginBottom: 4 }}>{ex.title}</div>
-                  <div className="small" style={{ color: '#C7C5D6', lineHeight: 1.65 }}>{ex.body}</div>
+                  <div className="small" style={{ color: '#C7D9DF', lineHeight: 1.65 }}>{ex.body}</div>
                 </div>
               ))}
             </section>

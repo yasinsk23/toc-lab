@@ -53,7 +53,7 @@ export function ValidationIssues({ machine, type, compact = false }: { machine: 
       ) : null}
       {issues.map((issue, i) => {
         const Icon = issue.severity === 'error' ? AlertCircle : issue.severity === 'warning' ? AlertTriangle : Info;
-        const color = issue.severity === 'error' ? '#EE9088' : issue.severity === 'warning' ? '#E8BC7C' : '#ECE4FF';
+        const color = issue.severity === 'error' ? '#EE9088' : issue.severity === 'warning' ? '#E8BC7C' : '#FFF2CD';
         return (
           <div key={`${issue.code}-${i}`} className={`issue-row ${issue.severity}`} title={issue.code}>
             <Icon size={13} color={color} />
@@ -127,18 +127,18 @@ function StateInspector({
   return (
     <>
       <div className="inspector-card">
-        <h4><span className="badge purple">State</span><span className="mono" style={{ color: '#DED4FA' }}>{state.name}</span></h4>
+        <h4><span className="badge purple">State</span><span className="mono" style={{ color: '#9AD6E2' }}>{state.name}</span></h4>
         <div className="form-row">
           <label className="label" htmlFor="state-name">State name</label>
           <input id="state-name" className="field mono" value={state.name} maxLength={32} onChange={(e) => updateState({ name: e.target.value })} spellCheck={false} />
         </div>
         <label className="check-row" style={{ marginBottom: 8 }}>
           <input type="checkbox" checked={state.isAccepting} onChange={(e) => updateState({ isAccepting: e.target.checked })} />
-          <Flag size={13} color="#D0C1F8" /> Accepting / final state
+          <Flag size={13} color="#86CBD9" /> Accepting / final state
         </label>
         <label className="check-row">
           <input type="checkbox" checked={state.isInitial} onChange={(e) => setInitial(e.target.checked)} />
-          <PlayCircle size={13} color="#F3F2F8" /> Initial state
+          <PlayCircle size={13} color="#F8F4E8" /> Initial state
         </label>
         {otherInitial && !state.isInitial ? (
           <div className="tiny muted" style={{ marginTop: 7 }}>The current initial state is {otherInitial.name}. Marking this state as initial moves the start marker.</div>
@@ -373,7 +373,7 @@ function MultiInspector({
       </div>
       {nodeIds.length > 0 ? (
         <div className="col-stack" style={{ gap: 7 }}>
-          <button className="btn btn-sm" onClick={markAccepting}><Flag size={13} color="#D0C1F8" /> Mark states accepting</button>
+          <button className="btn btn-sm" onClick={markAccepting}><Flag size={13} color="#86CBD9" /> Mark states accepting</button>
           <button className="btn btn-sm" onClick={duplicate}><Copy size={13} /> Duplicate states</button>
         </div>
       ) : null}
