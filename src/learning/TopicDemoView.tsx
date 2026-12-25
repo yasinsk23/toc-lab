@@ -25,7 +25,7 @@ function MachineDemo({ demo }: { demo: Extract<TopicDemo, { kind: 'machine' }> }
   const result = useMemo(() => (tested === null ? null : simulateAutomaton(demo.machine, demo.machineType, tested)), [demo, tested]);
   return (
     <div>
-      <div style={{ height: 220, borderRadius: 9, overflow: 'hidden', border: '1px solid var(--line)', background: '#161A30' }}>
+      <div style={{ height: 220, borderRadius: 9, overflow: 'hidden', border: '1px solid var(--line)', background: '#0B2124' }}>
         <AutomatonCanvas machine={demo.machine} machineType={demo.machineType} fitKey={`demo-${demo.machineType}-${demo.machine.states.length}-${demo.defaultInput}`} showMiniMap={false} exportName="demo" />
       </div>
       <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -36,14 +36,14 @@ function MachineDemo({ demo }: { demo: Extract<TopicDemo, { kind: 'machine' }> }
       {result ? (
         <div style={{ marginTop: 10 }}>
           <div className={`verdict-box ${result.verdict === 'ACCEPTED' ? 'ACCEPTED' : result.verdict === 'REJECTED' ? 'REJECTED' : 'INCOMPLETE'}`}>
-            {result.verdict === 'ACCEPTED' ? <CheckCircle2 size={18} color="#8FD4A4" /> : result.verdict === 'REJECTED' ? <XCircle size={18} color="#F2756B" /> : <AlertTriangle size={18} color="var(--amber)" />}
+            {result.verdict === 'ACCEPTED' ? <CheckCircle2 size={18} color="#8FD0A8" /> : result.verdict === 'REJECTED' ? <XCircle size={18} color="#E6867C" /> : <AlertTriangle size={18} color="var(--amber)" />}
             <div>
               <div className="verdict-text">{result.verdict}</div>
               <div className="small muted">{result.reason}</div>
             </div>
           </div>
           {result.steps.length > 0 ? (
-            <div className="mono small" style={{ marginTop: 8, color: '#A5ACC9', lineHeight: 1.8, wordBreak: 'break-word' }}>
+            <div className="mono small" style={{ marginTop: 8, color: '#9FB1AB', lineHeight: 1.8, wordBreak: 'break-word' }}>
               {result.steps.map((row, i) => (
                 <span key={i}>
                   {i > 0 ? ' ⇒ ' : ''}
@@ -73,7 +73,7 @@ function RegexDemo({ demo }: { demo: Extract<TopicDemo, { kind: 'regex' }> }) {
   return (
     <div>
       <div className="mono" style={{ fontSize: 15, marginBottom: 8 }}>{demo.regex}</div>
-      <div style={{ height: 190, borderRadius: 9, overflow: 'hidden', border: '1px solid var(--line)', background: '#161A30' }}>
+      <div style={{ height: 190, borderRadius: 9, overflow: 'hidden', border: '1px solid var(--line)', background: '#0B2124' }}>
         <AutomatonCanvas machine={built.machine} machineType="enfa" fitKey={`demo-regex-${demo.regex}-${built.machine.states.length}`} showMiniMap={false} exportName="demo-regex" />
       </div>
       <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -226,7 +226,7 @@ function GrammarDemo({ demo }: { demo: Extract<TopicDemo, { kind: 'grammar' }> }
   }, [cfg, target]);
   return (
     <div>
-      <div className="mono small" style={{ lineHeight: 1.9, marginBottom: 8, color: '#F5F4F9' }}>
+      <div className="mono small" style={{ lineHeight: 1.9, marginBottom: 8, color: '#F4F1EA' }}>
         {cfg.productions.map((p) => `${p.left} → ${p.right.join(' ') || 'ε'}`).join('   |   ')}
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 10 }}>
@@ -240,7 +240,7 @@ function GrammarDemo({ demo }: { demo: Extract<TopicDemo, { kind: 'grammar' }> }
             {derived.result.steps.map((s, i) => {
               const prod = s.production;
               return (
-                <div key={i} className="mono small" style={{ padding: '3px 0', color: i === derived.result.steps.length - 1 ? '#A9DDB9' : '#F5F4F9' }}>
+                <div key={i} className="mono small" style={{ padding: '3px 0', color: i === derived.result.steps.length - 1 ? '#ABDDBE' : '#F4F1EA' }}>
                   {formatForm(s.form)}{prod ? <span className="muted"> &nbsp;({prod.left} → {prod.right.join(' ') || 'ε'})</span> : null}
                 </div>
               );

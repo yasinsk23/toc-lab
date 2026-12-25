@@ -147,7 +147,7 @@ export function SimulationConsole({ embedded = false }: { embedded?: boolean }) 
                   return (
                     <div key={i} className="trace-line" style={{ opacity: done ? 1 : 0.45 }}>
                       <span className="trace-step-no">{String(i + 1).padStart(2, '0')}</span>
-                      <span className="mono small" style={{ color: done ? (row.missing ? 'var(--amber)' : '#F5F4F9') : '#A5ACC9' }}>{rowText(machine, type, row)}</span>
+                      <span className="mono small" style={{ color: done ? (row.missing ? 'var(--amber)' : '#F4F1EA') : '#9FB1AB' }}>{rowText(machine, type, row)}</span>
                       {i === progress - 1 ? <span className="badge blue" style={{ marginLeft: 'auto' }}>current</span> : null}
                     </div>
                   );
