@@ -132,7 +132,7 @@ export function RegexLabPage() {
                 <button className="btn btn-sm btn-primary" onClick={() => void useMachine()}>Open in Designer</button>
               </div>
               <div className="panel-body">
-                <div style={{ height: 360, borderRadius: 9, overflow: 'hidden', border: '1px solid var(--line)', background: '#F7F3E9' }}>
+                <div style={{ height: 360, borderRadius: 9, overflow: 'hidden', border: '1px solid var(--line)', background: '#FAFAF7' }}>
                   <AutomatonCanvas machine={built.machine} machineType="enfa" fitKey={`regex-${built.source}-${built.machine.states.length}`} showMiniMap={false} exportName="regex-nfa" />
                 </div>
               </div>
@@ -150,7 +150,7 @@ export function RegexLabPage() {
                     {sim ? (
                       <div style={{ marginTop: 12 }}>
                         <div className={`verdict-box ${sim.verdict === 'ACCEPTED' ? 'ACCEPTED' : sim.verdict === 'REJECTED' ? 'REJECTED' : 'INCOMPLETE'}`}>
-                          {sim.verdict === 'ACCEPTED' ? <CheckCircle2 size={20} color="#2F7A58" /> : sim.verdict === 'REJECTED' ? <XCircle size={20} color="#B5522F" /> : <AlertTriangle size={20} color="var(--amber)" />}
+                          {sim.verdict === 'ACCEPTED' ? <CheckCircle2 size={20} color="#2F7A58" /> : sim.verdict === 'REJECTED' ? <XCircle size={20} color="#FF6B5E" /> : <AlertTriangle size={20} color="var(--amber)" />}
                           <div>
                             <div className="verdict-text">{sim.verdict}</div>
                             <div className="small muted">{sim.reason}</div>
@@ -199,7 +199,7 @@ export function RegexLabPage() {
                       <div key={i} className="trace-line">
                         <span className="trace-step-no">{i + 1}</span>
                         <div>
-                          <div className="mono" style={{ fontSize: 12, color: '#1E3D2F' }}>{s.title}</div>
+                          <div className="mono" style={{ fontSize: 12, color: '#14213D' }}>{s.title}</div>
                           <div className="small muted">{s.detail}</div>
                         </div>
                       </div>
