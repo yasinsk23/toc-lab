@@ -75,14 +75,14 @@ function TransitionEdge({ id, source, target, sourceX, sourceY, targetX, targetY
   }
   const active = !!d?.active;
   const visited = !!d?.visited;
-  const color = active ? '#F6F2F2' : selected ? '#FF8A93' : visited ? '#FF7A85' : '#8C8585';
+  const color = active ? '#1E3D2F' : selected ? '#B5522F' : visited ? '#B5522F' : '#7F9185';
   const marker = active ? 'url(#toc-arrow-active)' : selected ? 'url(#toc-arrow-selected)' : visited ? 'url(#toc-arrow-visited)' : 'url(#toc-arrow)';
   const key = pairKey(source, target);
   return (
     <>
       <g className={`react-flow__edge ${selected ? 'selected' : ''}`}>
         <path d={path} fill="none" stroke="transparent" strokeWidth={18} className="react-flow__edge-interaction" />
-        <path id={id} d={path} fill="none" stroke={color} strokeWidth={active ? 2.8 : selected ? 2.4 : 1.7} markerEnd={marker} className="edge-path" style={active ? { filter: 'drop-shadow(0 0 5px rgba(230, 57, 70,.7))' } : undefined} />
+        <path id={id} d={path} fill="none" stroke={color} strokeWidth={active ? 2.8 : selected ? 2.4 : 1.7} markerEnd={marker} className="edge-path" style={active ? { filter: 'drop-shadow(0 0 5px rgba(181, 82, 47,.7))' } : undefined} />
       </g>
       <EdgeLabelRenderer>
         <div
@@ -224,7 +224,7 @@ function AutomatonCanvasInner({
       const height = 860;
       const viewportTransform = getViewportForBounds(bounds, width, height, 0.4, 2, 0.16);
       const options = {
-        backgroundColor: '#0A0A0B',
+        backgroundColor: '#F7F3E9',
         width,
         height,
         style: {
@@ -322,9 +322,9 @@ function AutomatonCanvasInner({
 
   const minimapColor = useCallback((node: Node) => {
     const d = node.data as DiagramNodeData | undefined;
-    if (d?.active) return '#F6F2F2';
-    if (d?.state.isAccepting) return '#FF7A85';
-    return '#8A8283';
+    if (d?.active) return '#1E3D2F';
+    if (d?.state.isAccepting) return '#B5522F';
+    return '#7A8D82';
   }, []);
 
   return (
@@ -339,10 +339,10 @@ function AutomatonCanvasInner({
       <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
         <defs>
           {[
-            ['toc-arrow', '#8C8585'],
-            ['toc-arrow-active', '#F6F2F2'],
-            ['toc-arrow-selected', '#FF8A93'],
-            ['toc-arrow-visited', '#FF7A85'],
+            ['toc-arrow', '#7F9185'],
+            ['toc-arrow-active', '#1E3D2F'],
+            ['toc-arrow-selected', '#B5522F'],
+            ['toc-arrow-visited', '#B5522F'],
           ].map(([id, color]) => (
             <marker key={id} id={id} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
               <path d="M 0 0 L 10 5 L 0 10 z" fill={color} />
@@ -376,35 +376,35 @@ function AutomatonCanvasInner({
         deleteKeyCode={null}
         zoomOnDoubleClick={false}
         connectionRadius={28}
-        connectionLineStyle={{ stroke: '#F6F2F2', strokeWidth: 2 }}
+        connectionLineStyle={{ stroke: '#1E3D2F', strokeWidth: 2 }}
         proOptions={{ hideAttribution: true }}
         colorMode="dark"
         defaultEdgeOptions={{ type: 'transition' }}
       >
-        <Background variant={BackgroundVariant.Dots} gap={22} size={1.25} color="#404049" />
+        <Background variant={BackgroundVariant.Dots} gap={22} size={1.25} color="#C7BDA4" />
         {showMiniMap ? (
           <MiniMap
             pannable
             zoomable
             nodeColor={minimapColor}
             nodeStrokeWidth={2}
-            maskColor="rgba(10, 10, 11, 0.68)"
-            style={{ background: '#0A0A0B', width: 150, height: 98, borderRadius: 8 }}
+            maskColor="rgba(255, 253, 248, 0.68)"
+            style={{ background: '#F7F3E9', width: 150, height: 98, borderRadius: 8 }}
             position="bottom-right"
           />
         ) : null}
       </ReactFlow>
       {machine.states.length === 0 ? (
         <div className="canvas-empty">
-          <strong style={{ color: '#A7A0A0', fontSize: 14 }}>Empty canvas</strong>
+          <strong style={{ color: '#647A6E', fontSize: 14 }}>Empty canvas</strong>
           <span className="small">Drag a State from the library, or use “Add state”.</span>
         </div>
       ) : null}
       {editable ? (
         <div className="proof-legend" style={{ left: 12, bottom: 12 }}>
-          <span><span className="legend-dot" style={{ background: '#8A8283' }} />State</span>
-          <span><span className="legend-dot" style={{ background: '#FF7A85' }} />Accepting</span>
-          <span><span className="legend-dot" style={{ background: '#F6F2F2' }} />Initial</span>
+          <span><span className="legend-dot" style={{ background: '#7A8D82' }} />State</span>
+          <span><span className="legend-dot" style={{ background: '#B5522F' }} />Accepting</span>
+          <span><span className="legend-dot" style={{ background: '#1E3D2F' }} />Initial</span>
           <span className="hide-sm">Drag from a handle to create a transition</span>
         </div>
       ) : null}

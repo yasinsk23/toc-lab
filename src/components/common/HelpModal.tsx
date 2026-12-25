@@ -24,7 +24,7 @@ export function HelpModal() {
       <div className="two-col" style={{ alignItems: 'start' }}>
         <div>
           <h4 style={{ margin: '0 0 8px', fontSize: 13 }}><MousePointer2 size={14} style={{ verticalAlign: -2, marginRight: 5 }} color="var(--cyan)" /> Build an automaton</h4>
-          <ol className="lesson-list" style={{ paddingLeft: 18, margin: '0 0 14px', color: '#C9C2C2', lineHeight: 1.7, fontSize: 12.5 }}>
+          <ol className="lesson-list" style={{ paddingLeft: 18, margin: '0 0 14px', color: '#4E6559', lineHeight: 1.7, fontSize: 12.5 }}>
             <li><strong>Add states</strong> from the library (drag “State” onto the canvas) or with <em>Add state</em>. The first state becomes initial automatically.</li>
             <li><strong>Rename states</strong>, mark them <em>initial</em> or <em>accepting</em>, and edit the alphabet in the Inspector.</li>
             <li><strong>Add transitions</strong> with <em>Add transition</em>, or drag from a state’s right handle to another state. Choose the symbol in the dialog.</li>
@@ -36,7 +36,7 @@ export function HelpModal() {
             <Sparkles size={14} style={{ verticalAlign: -2, marginRight: 5 }} />
             Proof Studio derives every trace row, explanation line and verdict from the current machine. Nothing is hardcoded or faked.
           </div>
-          <h4 style={{ margin: '0 0 8px', fontSize: 13 }}><ShieldCheck size={14} style={{ verticalAlign: -2, marginRight: 5 }} color="#7FD6A2" /> Formal models</h4>
+          <h4 style={{ margin: '0 0 8px', fontSize: 13 }}><ShieldCheck size={14} style={{ verticalAlign: -2, marginRight: 5 }} color="#2F7A58" /> Formal models</h4>
           <Math block tex="M = (Q,\ \Sigma,\ \delta,\ q_0,\ F)" />
           <div className="small muted" style={{ marginTop: -4 }}>
             DFA: δ : Q × Σ → Q. NFA: δ : Q × Σ → 2<sup>Q</sup>. ε-NFA: δ : Q × (Σ ∪ {'{ε}'}) → 2<sup>Q</sup>. The empty string is written ε and the empty language ∅.
@@ -54,7 +54,7 @@ export function HelpModal() {
             </table>
           </div>
           <h4 style={{ margin: '0 0 8px', fontSize: 13 }}>Good to know</h4>
-          <ul style={{ margin: 0, paddingLeft: 18, color: '#C9C2C2', lineHeight: 1.7, fontSize: 12.5 }}>
+          <ul style={{ margin: 0, paddingLeft: 18, color: '#4E6559', lineHeight: 1.7, fontSize: 12.5 }}>
             <li><strong>Saved locally.</strong> Projects use IndexedDB in this browser. Settings and learning progress use LocalStorage. No account is needed.</li>
             <li><strong>Autosave.</strong> Edits are saved after a short pause. Ctrl+S saves immediately. The indicator in the top bar shows the state.</li>
             <li><strong>Import safety.</strong> Imported JSON is validated with a strict schema and never executed as code.</li>

@@ -232,7 +232,7 @@ export function ConversionLabPage() {
               ) : (
                 <>
                   {sourceIssues.length > 0 ? <div className="callout amber" style={{ marginBottom: 10 }}><AlertTriangle size={14} style={{ verticalAlign: -2, marginRight: 6 }} />{sourceIssues[0]}</div> : null}
-                  <div style={{ height: 280, borderRadius: 9, overflow: 'hidden', border: '1px solid var(--line)', background: '#0A0A0B' }}>
+                  <div style={{ height: 280, borderRadius: 9, overflow: 'hidden', border: '1px solid var(--line)', background: '#F7F3E9' }}>
                     <AutomatonCanvas machine={machine} machineType={sourceType} fitKey={`conv-src-${project.id}-${machine.states.length}`} showMiniMap={false} exportName={`${project.name}-source`} />
                   </div>
                 </>
@@ -270,7 +270,7 @@ export function ConversionLabPage() {
                   <button className="btn btn-sm" onClick={() => { useResult(); setPage('designer'); }} disabled={!resultMachine}>Use in Designer</button>
                 </div>
                 <div className="panel-body">
-                  <div style={{ height: 320, borderRadius: 9, overflow: 'hidden', border: '1px solid var(--line)', background: '#0A0A0B' }}>
+                  <div style={{ height: 320, borderRadius: 9, overflow: 'hidden', border: '1px solid var(--line)', background: '#F7F3E9' }}>
                     <AutomatonCanvas machine={result.machine} machineType={result.machineType} fitKey={`conv-res-${result.machine.states.length}-${result.machine.transitions.length}`} showMiniMap={false} exportName="conversion-result" />
                   </div>
                   <div className="small muted" style={{ marginTop: 8 }}>{result.machine.states.length} states · {result.machine.transitions.length} transitions · Σ = {'{'} {result.machine.alphabet.join(', ')} {'}'}</div>
@@ -286,10 +286,10 @@ export function ConversionLabPage() {
                     <div key={i} className="trace-line">
                       <span className="trace-step-no">{i + 1}</span>
                       <div>
-                        <div className="mono" style={{ fontSize: 12, color: '#F6F2F2' }}>{s.title}</div>
+                        <div className="mono" style={{ fontSize: 12, color: '#1E3D2F' }}>{s.title}</div>
                         <div className="small muted">{s.detail}</div>
                         {'routes' in s && s.routes && s.routes.length > 0 ? (
-                          <div className="small mono" style={{ marginTop: 3, color: '#FFA3AB' }}>{s.routes.map((r) => `${r.from} → ${r.to}: ${r.regex}`).join('  |  ')}</div>
+                          <div className="small mono" style={{ marginTop: 3, color: '#B5522F' }}>{s.routes.map((r) => `${r.from} → ${r.to}: ${r.regex}`).join('  |  ')}</div>
                         ) : null}
                       </div>
                     </div>
