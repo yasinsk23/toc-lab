@@ -132,7 +132,7 @@ export function RegexLabPage() {
                 <button className="btn btn-sm btn-primary" onClick={() => void useMachine()}>Open in Designer</button>
               </div>
               <div className="panel-body">
-                <div style={{ height: 360, borderRadius: 9, overflow: 'hidden', border: '1px solid var(--line)', background: '#230A15' }}>
+                <div style={{ height: 360, borderRadius: 9, overflow: 'hidden', border: '1px solid var(--line)', background: '#111216' }}>
                   <AutomatonCanvas machine={built.machine} machineType="enfa" fitKey={`regex-${built.source}-${built.machine.states.length}`} showMiniMap={false} exportName="regex-nfa" />
                 </div>
               </div>
@@ -199,7 +199,7 @@ export function RegexLabPage() {
                       <div key={i} className="trace-line">
                         <span className="trace-step-no">{i + 1}</span>
                         <div>
-                          <div className="mono" style={{ fontSize: 12, color: '#F6ECE0' }}>{s.title}</div>
+                          <div className="mono" style={{ fontSize: 12, color: '#F3F2F8' }}>{s.title}</div>
                           <div className="small muted">{s.detail}</div>
                         </div>
                       </div>
