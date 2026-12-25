@@ -143,7 +143,7 @@ export function ProofStudioPage() {
           <div className="panel" style={{ maxWidth: 880, margin: '10px auto', width: '100%' }}>
             <div className="panel-head"><div className="panel-title"><Sparkles size={14} color="var(--purple)" /> Generate a proof for an input string</div></div>
             <div className="panel-body" style={{ padding: 20 }}>
-              <p style={{ marginTop: 0, color: '#C7D9DF' }}>Enter a string over Σ = {'{'} {machine.alphabet.join(', ') || '—'} {'}'}. The engine will compute every step, then this workspace explains why the machine accepts or rejects it. Leave the field empty to test ε.</p>
+              <p style={{ marginTop: 0, color: '#C9C2C2' }}>Enter a string over Σ = {'{'} {machine.alphabet.join(', ') || '—'} {'}'}. The engine will compute every step, then this workspace explains why the machine accepts or rejects it. Leave the field empty to test ε.</p>
               <div className="input-group" style={{ maxWidth: 520, marginBottom: 12 }}>
                 <input className="field" autoFocus value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') runProof(); }} placeholder="Input string, e.g. 1011 — empty = ε" aria-label="Input string for proof" spellCheck={false} />
                 <button className="btn btn-primary" onClick={runProof}><Play size={14} /> Run proof</button>
@@ -225,10 +225,10 @@ export function ProofStudioPage() {
                   visitedTransitionIds={view.visitedEdges}
                 />
                 <div className="proof-legend">
-                  <span><span className="legend-dot" style={{ background: '#F8F4E8', boxShadow: '0 0 8px #F8F4E8' }} />Active state</span>
-                  <span><span className="legend-dot" style={{ background: '#6FBBCB' }} />Visited state</span>
-                  <span><span className="legend-dot" style={{ background: '#5C8AA3' }} />Unvisited</span>
-                  {type === 'enfa' ? <span><span className="legend-dot" style={{ background: '#86CBD9', borderRadius: 2 }} />ε-closure edge</span> : null}
+                  <span><span className="legend-dot" style={{ background: '#F6F2F2', boxShadow: '0 0 8px #F6F2F2' }} />Active state</span>
+                  <span><span className="legend-dot" style={{ background: '#FF7A85' }} />Visited state</span>
+                  <span><span className="legend-dot" style={{ background: '#8A8283' }} />Unvisited</span>
+                  {type === 'enfa' ? <span><span className="legend-dot" style={{ background: '#FF8A93', borderRadius: 2 }} />ε-closure edge</span> : null}
                 </div>
               </div>
             </div>
@@ -252,9 +252,9 @@ export function ProofStudioPage() {
                 )}
               </div>
               <div className="token-legend">
-                <span><span className="legend-dot" style={{ background: '#8BCFA2' }} />Consumed ({view.consumed})</span>
-                <span><span className="legend-dot" style={{ background: '#F8F4E8' }} />Current</span>
-                <span><span className="legend-dot" style={{ background: '#49748C' }} />Unprocessed ({Math.max(0, freshResult.inputSymbols.length - view.consumed)})</span>
+                <span><span className="legend-dot" style={{ background: '#6FCF97' }} />Consumed ({view.consumed})</span>
+                <span><span className="legend-dot" style={{ background: '#F6F2F2' }} />Current</span>
+                <span><span className="legend-dot" style={{ background: '#45454E' }} />Unprocessed ({Math.max(0, freshResult.inputSymbols.length - view.consumed)})</span>
               </div>
               <div className="tiny muted" style={{ marginTop: 9 }}>
                 {freshResult.steps.some((r) => r.missing) ? 'The trace stops at the first missing transition.' : view.consumed >= freshResult.inputSymbols.length ? 'All input symbols have been consumed.' : 'Use Next or Play to process the next symbol.'}
@@ -269,10 +269,10 @@ export function ProofStudioPage() {
             </div>
             <div className="proof-panel-body">
               <div className={`verdict-box ${vClass}`}>
-                <VerdictIcon size={30} color={vClass === 'ACCEPTED' ? '#9CD6AE' : vClass === 'REJECTED' ? '#EE9088' : '#E8BC7C'} />
+                <VerdictIcon size={30} color={vClass === 'ACCEPTED' ? '#7FD6A2' : vClass === 'REJECTED' ? '#FF8A80' : '#E8B86D'} />
                 <div>
                   <div className="verdict-text">{verdictTitle}</div>
-                  <div className="small" style={{ color: '#C7D9DF', marginTop: 3 }}>{freshResult.reason}</div>
+                  <div className="small" style={{ color: '#C9C2C2', marginTop: 3 }}>{freshResult.reason}</div>
                 </div>
               </div>
               <div className="three-col" style={{ gap: 8, marginTop: 10 }}>
@@ -319,9 +319,9 @@ export function ProofStudioPage() {
                         title={clickable ? 'Jump to the configuration after this row' : undefined}
                       >
                         <td className="mono">{i}</td>
-                        <td className="mono" style={{ color: active ? '#FFFBEF' : undefined }}>{currentLabel}</td>
+                        <td className="mono" style={{ color: active ? '#FFF5F5' : undefined }}>{currentLabel}</td>
                         <td className="mono">{row.symbol === null ? '—' : row.symbol}</td>
-                        <td className="mono" style={{ color: row.missing ? 'var(--amber)' : active ? '#FFFBEF' : undefined }}>{nextLabel}</td>
+                        <td className="mono" style={{ color: row.missing ? 'var(--amber)' : active ? '#FFF5F5' : undefined }}>{nextLabel}</td>
                         {type === 'enfa' ? <td className="mono tiny muted">{row.missing ? '—' : row.closureAfter.length ? `{${row.closureAfter.map((id) => stateName(machine, id)).join(', ')}}` : '∅'}</td> : null}
                       </tr>
                     );
@@ -332,7 +332,7 @@ export function ProofStudioPage() {
             </div>
             <div className="proof-panel-body" style={{ borderTop: '1px solid var(--line)', padding: '9px 12px' }}>
               <div className="tiny muted" style={{ marginBottom: 5 }}>Transition functions applied at each step</div>
-              <div className="mono tiny" style={{ color: '#9BB8C2', lineHeight: 1.7 }}>
+              <div className="mono tiny" style={{ color: '#A7A0A0', lineHeight: 1.7 }}>
                 {traceRows.slice(0, p).map((row, i) => (
                   <div key={i}>{i}. {type === 'dfa' ? `δ(${stateName(machine, row.from[0] ?? '')}, ${row.symbol ?? '—'}) = ${row.to[0] ? stateName(machine, row.to[0]) : 'undefined'}` : `${setText(machine, row.from)} --${row.symbol ?? '—'}--> ${row.missing ? '∅' : setText(machine, row.to)}`}</div>
                 ))}
@@ -360,7 +360,7 @@ export function ProofStudioPage() {
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 5 }}>
                     {freshResult.acceptingPath.map((step, i) => (
                       <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                        {i > 0 ? <span className="mono tiny" style={{ color: step.via === 'ε' ? '#9AD6E2' : '#FFFBEF' }}>--{step.via === 'ε' ? 'ε' : step.symbol}→</span> : null}
+                        {i > 0 ? <span className="mono tiny" style={{ color: step.via === 'ε' ? '#FFA3AB' : '#FFF5F5' }}>--{step.via === 'ε' ? 'ε' : step.symbol}→</span> : null}
                         <span className={`badge ${i === freshResult.acceptingPath!.length - 1 ? 'green' : 'blue'} mono`}>{stateName(machine, step.stateId)}</span>
                       </span>
                     ))}

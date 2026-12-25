@@ -335,8 +335,8 @@ export function ChallengesPage() {
           <div className="panel-body">
             <div className="two-col">
               <div>
-                <div className="mono" style={{ fontSize: 14, marginBottom: 8, color: '#FFFBEF' }}>{challenge.language}</div>
-                <p className="small" style={{ color: '#C7D9DF', lineHeight: 1.65, marginTop: 0 }}>{challenge.task}</p>
+                <div className="mono" style={{ fontSize: 14, marginBottom: 8, color: '#FFF5F5' }}>{challenge.language}</div>
+                <p className="small" style={{ color: '#C9C2C2', lineHeight: 1.65, marginTop: 0 }}>{challenge.task}</p>
                 <div className="upper muted" style={{ margin: '12px 0 6px' }}>Hidden test words</div>
                 <div className="table-wrap">
                   <table className="data">
@@ -370,7 +370,7 @@ export function ChallengesPage() {
                 {outcome ? (
                   <>
                     <div className={`verdict-box ${outcome.passed ? 'ACCEPTED' : 'REJECTED'}`} style={{ marginBottom: 10 }}>
-                      {outcome.passed ? <CheckCircle2 size={20} color="#9CD6AE" /> : <XCircle size={20} color="#EE9088" />}
+                      {outcome.passed ? <CheckCircle2 size={20} color="#7FD6A2" /> : <XCircle size={20} color="#FF8A80" />}
                       <div>
                         <div className="verdict-text">{outcome.passed ? 'CHALLENGE PASSED' : 'NOT YET'}</div>
                         <div className="small muted">{outcome.passed ? 'All structural rules and all test words passed. Your solution is saved locally.' : 'Review the failed rules and words below, edit the machine, and check again.'}</div>
@@ -379,14 +379,14 @@ export function ChallengesPage() {
                     <div className="upper muted" style={{ marginBottom: 6 }}>Structural rules</div>
                     {outcome.structural.map((s, i) => (
                       <div key={i} className="check-row-result">
-                        {s.ok ? <CheckCircle2 size={15} color="#9CD6AE" /> : <XCircle size={15} color="#EE9088" />}
+                        {s.ok ? <CheckCircle2 size={15} color="#7FD6A2" /> : <XCircle size={15} color="#FF8A80" />}
                         <span className={s.ok ? '' : 'red'}>{s.message}</span>
                       </div>
                     ))}
                     <div className="upper muted" style={{ margin: '10px 0 6px' }}>Test words</div>
                     {outcome.tests.map((t, i) => (
                       <div key={i} className="check-row-result">
-                        {t.ok ? <CheckCircle2 size={15} color="#9CD6AE" /> : <XCircle size={15} color="#EE9088" />}
+                        {t.ok ? <CheckCircle2 size={15} color="#7FD6A2" /> : <XCircle size={15} color="#FF8A80" />}
                         <div style={{ flex: 1 }}>
                           <div><span className="mono">{t.input === '' ? 'ε' : t.input}</span> must be <strong>{t.accept ? 'accepted' : 'rejected'}</strong> — <span className={t.ok ? 'green' : 'red'}>{t.verdict}</span></div>
                           {!t.ok ? <div className="tiny muted">{t.reason}</div> : null}
