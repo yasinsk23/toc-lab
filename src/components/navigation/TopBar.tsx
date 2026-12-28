@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  Check,
   ChevronDown,
   CircleHelp,
   Download,
@@ -7,6 +8,7 @@ import {
   FileJson,
   FolderOpen,
   Image as ImageIcon,
+  Palette,
   Redo2,
   Save,
   Settings,
@@ -16,6 +18,7 @@ import {
 import { useAppStore } from '../../store/appStore';
 import { useUiStore } from '../../store/uiStore';
 import { downloadText, safeFilename } from '../../utils/browser';
+import { THEMES, useTheme } from '../../theme/themes';
 
 function typeLabel(machineType: string | undefined): string {
   switch (machineType) {
@@ -45,9 +48,12 @@ export function TopBar() {
   const setHelpOpen = useUiStore((s) => s.setHelpOpen);
   const toast = useUiStore((s) => s.pushToast);
 
+  const { theme, setTheme } = useTheme();
   const fileRef = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const themeMenuRef = useRef<HTMLDivElement>(null);
   const [exportOpen, setExportOpen] = useState(false);
+  const [themeOpen, setThemeOpen] = useState(false);
 
   useEffect(() => {
     if (!exportOpen) return;
@@ -57,6 +63,22 @@ export function TopBar() {
     window.addEventListener('mousedown', onDown);
     return () => window.removeEventListener('mousedown', onDown);
   }, [exportOpen]);
+
+  useEffect(() => {
+    if (!themeOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (themeMenuRef.current && !themeMenuRef.current.contains(e.target as Node)) setThemeOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setThemeOpen(false);
+    };
+    window.addEventListener('mousedown', onDown);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('mousedown', onDown);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [themeOpen]);
 
   const goCurrent = () => {
     if (!current) {
@@ -170,6 +192,40 @@ export function TopBar() {
 
         <button className="icon-btn" onClick={() => void saveNow()} disabled={!current} title="Save project (Ctrl+S)" aria-label="Save project"><Save size={16} /></button>
         <div className="toolbar-sep" />
+        <div style={{ position: 'relative' }} ref={themeMenuRef}>
+          <button className={`icon-btn ${themeOpen ? 'active' : ''}`} onClick={() => setThemeOpen((v) => !v)} title={`Colour theme — ${theme.name}`} aria-label="Choose colour theme" aria-haspopup="menu" aria-expanded={themeOpen}>
+            <Palette size={16} />
+          </button>
+          {themeOpen ? (
+            <div className="theme-menu" role="menu" aria-label="Colour themes">
+              <div className="theme-menu-title">Colour theme</div>
+              {THEMES.map((t) => {
+                const selected = theme.id === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    className={`theme-item ${selected ? 'active' : ''}`}
+                    role="menuitemradio"
+                    aria-checked={selected}
+                    onClick={() => { setTheme(t.id); setThemeOpen(false); }}
+                  >
+                    <span className="theme-swatch" aria-hidden="true">
+                      <span style={{ background: t.swatch[0] }} />
+                      <span style={{ background: t.swatch[1] }} />
+                      <span style={{ background: t.swatch[2] }} />
+                      <span style={{ background: t.swatch[3] }} />
+                    </span>
+                    <span className="theme-item-text">
+                      <strong>{t.name}</strong>
+                      <small>{t.tagline}</small>
+                    </span>
+                    {selected ? <Check size={15} className="theme-check" aria-hidden="true" /> : null}
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+        </div>
         <button className="icon-btn" onClick={() => setHelpOpen(true)} title="Help, shortcuts and documentation" aria-label="Help"><CircleHelp size={16} /></button>
         <button className={`icon-btn ${page === 'settings' ? 'active' : ''}`} onClick={() => setPage('settings')} title="Settings" aria-label="Settings"><Settings size={16} /></button>
       </div>

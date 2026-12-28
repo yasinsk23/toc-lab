@@ -38,8 +38,8 @@ export function ValidationIssues({ machine, type, compact = false }: { machine: 
   const issues = validateAutomaton(machine, type);
   if (issues.length === 0) {
     return (
-      <div className="issue-row info" style={{ borderColor: 'rgba(134, 239, 172,.28)', background: 'var(--green-soft)' }}>
-        <PlayCircle size={13} color="#86EFAC" />
+      <div className="issue-row info" style={{ borderColor: 'color-mix(in srgb, var(--green) 28%, transparent)', background: 'var(--green-soft)' }}>
+        <PlayCircle size={13} color="var(--green)" />
         <span>Valid {TYPE_LABELS[type]}. No structural problems were found.</span>
       </div>
     );
@@ -53,7 +53,7 @@ export function ValidationIssues({ machine, type, compact = false }: { machine: 
       ) : null}
       {issues.map((issue, i) => {
         const Icon = issue.severity === 'error' ? AlertCircle : issue.severity === 'warning' ? AlertTriangle : Info;
-        const color = issue.severity === 'error' ? '#5EEAD4' : issue.severity === 'warning' ? '#FCD34D' : '#F87171';
+        const color = issue.severity === 'error' ? 'var(--accent)' : issue.severity === 'warning' ? 'var(--amber)' : 'var(--red)';
         return (
           <div key={`${issue.code}-${i}`} className={`issue-row ${issue.severity}`} title={issue.code}>
             <Icon size={13} color={color} />
@@ -127,18 +127,18 @@ function StateInspector({
   return (
     <>
       <div className="inspector-card">
-        <h4><span className="badge purple">State</span><span className="mono" style={{ color: '#5EEAD4' }}>{state.name}</span></h4>
+        <h4><span className="badge purple">State</span><span className="mono" style={{ color: 'var(--accent)' }}>{state.name}</span></h4>
         <div className="form-row">
           <label className="label" htmlFor="state-name">State name</label>
           <input id="state-name" className="field mono" value={state.name} maxLength={32} onChange={(e) => updateState({ name: e.target.value })} spellCheck={false} />
         </div>
         <label className="check-row" style={{ marginBottom: 8 }}>
           <input type="checkbox" checked={state.isAccepting} onChange={(e) => updateState({ isAccepting: e.target.checked })} />
-          <Flag size={13} color="#5EEAD4" /> Accepting / final state
+          <Flag size={13} color="var(--accent)" /> Accepting / final state
         </label>
         <label className="check-row">
           <input type="checkbox" checked={state.isInitial} onChange={(e) => setInitial(e.target.checked)} />
-          <PlayCircle size={13} color="#F1F0F7" /> Initial state
+          <PlayCircle size={13} color="var(--text)" /> Initial state
         </label>
         {otherInitial && !state.isInitial ? (
           <div className="tiny muted" style={{ marginTop: 7 }}>The current initial state is {otherInitial.name}. Marking this state as initial moves the start marker.</div>
@@ -373,7 +373,7 @@ function MultiInspector({
       </div>
       {nodeIds.length > 0 ? (
         <div className="col-stack" style={{ gap: 7 }}>
-          <button className="btn btn-sm" onClick={markAccepting}><Flag size={13} color="#5EEAD4" /> Mark states accepting</button>
+          <button className="btn btn-sm" onClick={markAccepting}><Flag size={13} color="var(--accent)" /> Mark states accepting</button>
           <button className="btn btn-sm" onClick={duplicate}><Copy size={13} /> Duplicate states</button>
         </div>
       ) : null}

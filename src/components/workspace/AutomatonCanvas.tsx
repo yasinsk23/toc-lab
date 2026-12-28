@@ -31,6 +31,7 @@ import type { Automaton, AutomatonState, AutomatonTransition, MachineType } from
 import { useAppStore } from '../../store/appStore';
 import { useUiStore } from '../../store/uiStore';
 import { downloadDataUrl, safeFilename } from '../../utils/browser';
+import { cssVar, useTheme } from '../../theme/themes';
 
 type DiagramNodeData = {
   state: AutomatonState;
@@ -75,14 +76,14 @@ function TransitionEdge({ id, source, target, sourceX, sourceY, targetX, targetY
   }
   const active = !!d?.active;
   const visited = !!d?.visited;
-  const color = active ? '#F1F0F7' : selected ? '#5EEAD4' : visited ? '#5EEAD4' : '#6A6888';
+  const color = active ? 'var(--text)' : selected ? 'var(--accent)' : visited ? 'var(--accent)' : 'var(--dim)';
   const marker = active ? 'url(#toc-arrow-active)' : selected ? 'url(#toc-arrow-selected)' : visited ? 'url(#toc-arrow-visited)' : 'url(#toc-arrow)';
   const key = pairKey(source, target);
   return (
     <>
       <g className={`react-flow__edge ${selected ? 'selected' : ''}`}>
         <path d={path} fill="none" stroke="transparent" strokeWidth={18} className="react-flow__edge-interaction" />
-        <path id={id} d={path} fill="none" stroke={color} strokeWidth={active ? 2.8 : selected ? 2.4 : 1.7} markerEnd={marker} className="edge-path" style={active ? { filter: 'drop-shadow(0 0 5px rgba(94, 234, 212,.7))' } : undefined} />
+        <path id={id} d={path} fill="none" stroke={color} strokeWidth={active ? 2.8 : selected ? 2.4 : 1.7} markerEnd={marker} className="edge-path" style={active ? { filter: 'drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 70%, transparent))' } : undefined} />
       </g>
       <EdgeLabelRenderer>
         <div
@@ -148,6 +149,18 @@ function AutomatonCanvasInner({
   onCanvasError,
 }: AutomatonCanvasProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const { theme } = useTheme();
+  // Literal colours resolved from the active theme, for APIs that cannot parse CSS variables (export, markers, minimap).
+  const resolved = useMemo(
+    () => ({
+      bg: cssVar('--bg', '#11101F'),
+      text: cssVar('--text', '#F1F0F7'),
+      accent: cssVar('--accent', '#5EEAD4'),
+      dim: cssVar('--dim', '#8583A3'),
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [theme.id],
+  );
   const flow = useReactFlow();
   const pushToast = useUiStore((s) => s.pushToast);
   const gridSnap = useUiStore((s) => s.settings.gridSnap);
@@ -224,7 +237,7 @@ function AutomatonCanvasInner({
       const height = 860;
       const viewportTransform = getViewportForBounds(bounds, width, height, 0.4, 2, 0.16);
       const options = {
-        backgroundColor: '#11101F',
+        backgroundColor: resolved.bg,
         width,
         height,
         style: {
@@ -245,7 +258,7 @@ function AutomatonCanvasInner({
     };
     useUiStore.getState().setExportApi({ exportDiagram, fitCanvas: fit });
     return () => useUiStore.getState().setExportApi({});
-  }, [editable, exportName, fit, flow, pushToast]);
+  }, [editable, exportName, fit, flow, pushToast, resolved]);
 
   const handleSelection = useCallback(
     (params: OnSelectionChangeParams<DiagramNode, DiagramEdge>) => {
@@ -322,10 +335,10 @@ function AutomatonCanvasInner({
 
   const minimapColor = useCallback((node: Node) => {
     const d = node.data as DiagramNodeData | undefined;
-    if (d?.active) return '#F1F0F7';
-    if (d?.state.isAccepting) return '#5EEAD4';
-    return '#8583A3';
-  }, []);
+    if (d?.active) return resolved.text;
+    if (d?.state.isAccepting) return resolved.accent;
+    return resolved.dim;
+  }, [resolved]);
 
   return (
     <div
@@ -339,10 +352,10 @@ function AutomatonCanvasInner({
       <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
         <defs>
           {[
-            ['toc-arrow', '#6A6888'],
-            ['toc-arrow-active', '#F1F0F7'],
-            ['toc-arrow-selected', '#5EEAD4'],
-            ['toc-arrow-visited', '#5EEAD4'],
+            ['toc-arrow', resolved.dim],
+            ['toc-arrow-active', resolved.text],
+            ['toc-arrow-selected', resolved.accent],
+            ['toc-arrow-visited', resolved.accent],
           ].map(([id, color]) => (
             <marker key={id} id={id} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
               <path d="M 0 0 L 10 5 L 0 10 z" fill={color} />
@@ -376,35 +389,35 @@ function AutomatonCanvasInner({
         deleteKeyCode={null}
         zoomOnDoubleClick={false}
         connectionRadius={28}
-        connectionLineStyle={{ stroke: '#F1F0F7', strokeWidth: 2 }}
+        connectionLineStyle={{ stroke: 'var(--text)', strokeWidth: 2 }}
         proOptions={{ hideAttribution: true }}
-        colorMode="dark"
+        colorMode={theme.scheme}
         defaultEdgeOptions={{ type: 'transition' }}
       >
-        <Background variant={BackgroundVariant.Dots} gap={22} size={1.25} color="#3E3C6C" />
+        <Background variant={BackgroundVariant.Dots} gap={22} size={1.25} color="var(--line)" />
         {showMiniMap ? (
           <MiniMap
             pannable
             zoomable
             nodeColor={minimapColor}
             nodeStrokeWidth={2}
-            maskColor="rgba(17, 16, 31, 0.68)"
-            style={{ background: '#11101F', width: 150, height: 98, borderRadius: 8 }}
+            maskColor={`color-mix(in srgb, ${resolved.bg} 68%, transparent)`}
+            style={{ background: resolved.bg, width: 150, height: 98, borderRadius: 8 }}
             position="bottom-right"
           />
         ) : null}
       </ReactFlow>
       {machine.states.length === 0 ? (
         <div className="canvas-empty">
-          <strong style={{ color: '#8F8DAE', fontSize: 14 }}>Empty canvas</strong>
+          <strong style={{ color: 'var(--dim)', fontSize: 14 }}>Empty canvas</strong>
           <span className="small">Drag a State from the library, or use “Add state”.</span>
         </div>
       ) : null}
       {editable ? (
         <div className="proof-legend" style={{ left: 12, bottom: 12 }}>
-          <span><span className="legend-dot" style={{ background: '#8583A3' }} />State</span>
-          <span><span className="legend-dot" style={{ background: '#5EEAD4' }} />Accepting</span>
-          <span><span className="legend-dot" style={{ background: '#F1F0F7' }} />Initial</span>
+          <span><span className="legend-dot" style={{ background: 'var(--dim)' }} />State</span>
+          <span><span className="legend-dot" style={{ background: 'var(--accent)' }} />Accepting</span>
+          <span><span className="legend-dot" style={{ background: 'var(--text)' }} />Initial</span>
           <span className="hide-sm">Drag from a handle to create a transition</span>
         </div>
       ) : null}

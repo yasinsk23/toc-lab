@@ -1,0 +1,165 @@
+/* ==========================================================================
+   TOC LAB colour themes
+   Every theme redefines the same set of semantic tokens. Components and
+   workspaces only reference these variables (plus color-mix() for tints),
+   so switching [data-theme] on <html> restyles the whole application.
+   ========================================================================== */
+
+:root,
+:root[data-theme="indigo"] {
+  --bg: #11101F;
+  --bg-2: #141324;
+  --panel: #1B1A30;
+  --panel-2: #201F36;
+  --panel-3: #2A2945;
+  --line: #343356;
+  --line-2: #45437A;
+  --text: #F1F0F7;
+  --muted: #B0AEC9;
+  --dim: #8583A3;
+  --accent: #5EEAD4;
+  --accent-2: #7FF2DF;
+  --on-accent: #11101F;
+  --blue: #F1F0F7;
+  --cyan: #5EEAD4;
+  --purple: #5EEAD4;
+  --green: #86EFAC;
+  --green-2: #A7F3D0;
+  --red: #F87171;
+  --red-2: #FCA5A5;
+  --amber: #FCD34D;
+  color-scheme: dark;
+}
+
+:root[data-theme="midnight"] {
+  --bg: #0B0E17;
+  --bg-2: #0E121D;
+  --panel: #161B2A;
+  --panel-2: #1D2436;
+  --panel-3: #2A3348;
+  --line: #252D42;
+  --line-2: #343E56;
+  --text: #EDEDF0;
+  --muted: #A8B0C2;
+  --dim: #7E88A0;
+  --accent: #D9B877;
+  --accent-2: #E6C98F;
+  --on-accent: #0B0E17;
+  --blue: #EDEDF0;
+  --cyan: #D9B877;
+  --purple: #D9B877;
+  --green: #7FD6A2;
+  --green-2: #A6E3BE;
+  --red: #F08A82;
+  --red-2: #E6A49E;
+  --amber: #E8BC7C;
+  color-scheme: dark;
+}
+
+:root[data-theme="wine"] {
+  --bg: #170C12;
+  --bg-2: #1D1018;
+  --panel: #28151F;
+  --panel-2: #331B28;
+  --panel-3: #422434;
+  --line: #542E42;
+  --line-2: #74425C;
+  --text: #F8EEE9;
+  --muted: #CDB6BF;
+  --dim: #9E818D;
+  --accent: #F2A65A;
+  --accent-2: #FFC07A;
+  --on-accent: #1D0F0A;
+  --blue: #F8EEE9;
+  --cyan: #F2A65A;
+  --purple: #F2A65A;
+  --green: #93DDA8;
+  --green-2: #B8EDC6;
+  --red: #FF8E8E;
+  --red-2: #FFB8B8;
+  --amber: #FFD27A;
+  color-scheme: dark;
+}
+
+:root[data-theme="forest"] {
+  --bg: #0C1712;
+  --bg-2: #10201A;
+  --panel: #14271F;
+  --panel-2: #1B3329;
+  --panel-3: #244237;
+  --line: #2E5546;
+  --line-2: #427563;
+  --text: #F4F0E3;
+  --muted: #BCC9BD;
+  --dim: #8A9C8E;
+  --accent: #E8875A;
+  --accent-2: #F8A47C;
+  --on-accent: #1F1209;
+  --blue: #F4F0E3;
+  --cyan: #E8875A;
+  --purple: #E8875A;
+  --green: #8FDCA8;
+  --green-2: #B5ECC4;
+  --red: #F58C84;
+  --red-2: #FBB8B2;
+  --amber: #F2C66D;
+  color-scheme: dark;
+}
+
+:root[data-theme="navy"] {
+  --bg: #0A1324;
+  --bg-2: #0D192E;
+  --panel: #111E38;
+  --panel-2: #172845;
+  --panel-3: #1F3459;
+  --line: #29436F;
+  --line-2: #3B5C93;
+  --text: #F2F5FA;
+  --muted: #B4C0D6;
+  --dim: #8090AF;
+  --accent: #FF8168;
+  --accent-2: #FFA08C;
+  --on-accent: #1C0F0A;
+  --blue: #F2F5FA;
+  --cyan: #FF8168;
+  --purple: #FF8168;
+  --green: #7FDFA6;
+  --green-2: #ABEFC4;
+  --red: #FF9090;
+  --red-2: #FFBABA;
+  --amber: #F7C860;
+  color-scheme: dark;
+}
+
+:root[data-theme="paper"] {
+  --bg: #F3EFE5;
+  --bg-2: #ECE7DA;
+  --panel: #FFFDF8;
+  --panel-2: #F5F0E5;
+  --panel-3: #EAE3D4;
+  --line: #DDD3C0;
+  --line-2: #C3B79F;
+  --text: #1E2738;
+  --muted: #4F5B71;
+  --dim: #7B8598;
+  --accent: #C2542D;
+  --accent-2: #A6421F;
+  --on-accent: #FFF8F2;
+  --blue: #1E2738;
+  --cyan: #C2542D;
+  --purple: #C2542D;
+  --green: #2C7A50;
+  --green-2: #1F6540;
+  --red: #B23A3A;
+  --red-2: #8E2B2B;
+  --amber: #A8750F;
+  color-scheme: light;
+}
+
+/* Soft tint tokens are derived from each theme's colours. */
+:root {
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --green-soft: color-mix(in srgb, var(--green) 13%, transparent);
+  --red-soft: color-mix(in srgb, var(--red) 13%, transparent);
+  --amber-soft: color-mix(in srgb, var(--amber) 13%, transparent);
+}

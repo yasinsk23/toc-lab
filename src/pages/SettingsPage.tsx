@@ -1,11 +1,13 @@
-import { RotateCcw, Settings as SettingsIcon, Trash2 } from 'lucide-react';
+import { Check, Palette, RotateCcw, Settings as SettingsIcon, Trash2 } from 'lucide-react';
 import { useUiStore } from '../store/uiStore';
 import { useSimulationStore } from '../store/simulationStore';
 import { useAppStore } from '../store/appStore';
 import { readRaw, writeRaw } from '../utils/browser';
 import { CHALLENGE_PROGRESS_KEY, LEARNING_PROGRESS_KEY } from '../learning/progress';
+import { THEMES, useTheme } from '../theme/themes';
 
 export function SettingsPage() {
+  const { theme, setTheme } = useTheme();
   const settings = useUiStore((s) => s.settings);
   const setSetting = useUiStore((s) => s.setSetting);
   const resetSettings = useUiStore((s) => s.resetSettings);
@@ -27,6 +29,38 @@ export function SettingsPage() {
             <div className="page-eyebrow"><SettingsIcon size={12} /> Preferences</div>
             <h1 className="section-title">Settings</h1>
             <p className="section-sub">These settings are stored in LocalStorage on this computer.</p>
+          </div>
+        </div>
+
+        <div className="panel" style={{ marginBottom: 16 }}>
+          <div className="panel-head"><h3 className="panel-title"><Palette size={14} /> Appearance</h3></div>
+          <div className="panel-body">
+            <div className="sd" style={{ marginBottom: 12 }}>Pick a colour theme. It applies immediately across every workspace and is remembered on this computer.</div>
+            <div className="theme-grid">
+              {THEMES.map((t) => {
+                const selected = theme.id === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    className={`theme-card ${selected ? 'active' : ''}`}
+                    onClick={() => { setTheme(t.id); pushToast(`Theme changed to ${t.name}.`, 'success'); }}
+                    aria-pressed={selected}
+                  >
+                    <span className="theme-swatch" aria-hidden="true">
+                      <span style={{ background: t.swatch[0] }} />
+                      <span style={{ background: t.swatch[1] }} />
+                      <span style={{ background: t.swatch[2] }} />
+                      <span style={{ background: t.swatch[3] }} />
+                    </span>
+                    <span className="theme-item-text">
+                      <strong>{t.name}</strong>
+                      <small>{t.tagline}</small>
+                    </span>
+                    {selected ? <Check size={15} className="theme-check" aria-hidden="true" /> : null}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
